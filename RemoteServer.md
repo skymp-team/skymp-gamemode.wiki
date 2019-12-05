@@ -41,3 +41,40 @@ Finds one or multiple instances of the specified entity according to your find f
 let actor = await svr.findActor({ name: 'Philip' });
 let actors = await svr.findActors({ 'pos.2': { $greater: 0 } });
 ```
+
+### Event: 'connect'
+Emitted when your gamemode is connected to the server.
+* `errorS` - `null` or string containing details of the error.
+```js
+server.on('connect', () => {
+  console.log('Script init');
+});
+```
+
+### Event: 'userEnter'
+Emitted when a new `User` has just joined the game (launched SkyMP with your server selected).
+* `user` - An instance of `User`.
+```js
+server.on('userEnter', async user => {
+  console.log('New User:', user.id);
+});
+```
+
+### Event: 'userExit'
+Emitted when `User` leaves the game.
+* `user` - An instance of `User`.
+```js
+server.on('userExit', async user => {
+  console.log('Exited User:', user.id);
+});
+```
+
+### Event: 'userCustomPacket'
+Emitted when `User`'s browser sends a custom packet.
+* `user` - An instance of `User`.
+* `data` - An object from client containing "body" of the packet.
+```js
+server.on('userCustomPacket', async (user, data) => {
+  console.log({ data });
+});
+```
