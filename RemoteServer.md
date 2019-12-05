@@ -36,6 +36,7 @@ let actor = await svr.createActor()
 
 ### .find`<Entity Name>`() / .find`<Entity Name>`s()
 Finds one or multiple instances of the specified entity according to your find filter.
+(See also [Find](https://github.com/skymp-team/skymp-gamemode/wiki/Find))
 ```js
 let actor = await svr.findActor({ name: 'Philip' });
 let actors = await svr.findActors({ 'pos.2': { $greater: 0 } });
